@@ -145,7 +145,7 @@ On a branch without a ready prebuild, run `pg-start.sh` — it will build and in
 
 #### Local and Dev Container
 
-A VS Code Dev Container (`.devcontainer/`) provides Rust, cargo-pgrx, and PostgreSQL 17 pre-installed. For a bare local machine, install the toolchain first by following the steps in `.devcontainer/onCreateCommand.sh`.
+A VS Code Dev Container (`.devcontainer/`) provides Rust, cargo-pgrx, and PostgreSQL 17 pre-installed. For a bare local machine, install the toolchain first by following the steps in `.devcontainer/onCreateCommand.sh`. Local multi-worktree development can use the optional shared-container setup described in `docs/devcontainer-worktrees.md`.
 
 ```bash
 # Build, initialize PostgreSQL, and install the extension

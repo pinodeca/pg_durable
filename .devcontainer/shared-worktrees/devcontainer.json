@@ -1,0 +1,42 @@
+{
+  "name": "pg_durable Shared Worktrees",
+  "image": "mcr.microsoft.com/devcontainers/rust:1-bookworm",
+
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/git-lfs:1": {}
+  },
+
+  "workspaceMount": "source=${localWorkspaceFolder}/..,target=/worktrees,type=bind,consistency=cached",
+  "workspaceFolder": "/worktrees/${localWorkspaceFolderBasename}",
+  "mounts": [
+    "source=${localWorkspaceFolder}/..,target=${localWorkspaceFolder}/..,type=bind,consistency=cached"
+  ],
+  "shutdownAction": "none",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer"
+      ],
+      "settings": {
+        "rust-analyzer.cargo.features": ["pg17"],
+        "rust-analyzer.check.command": "clippy",
+        "rust-analyzer.check.extraArgs": ["--features", "pg17"],
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.watcherExclude": {
+          "**/target/**": true,
+          "**/.git/**": true
+        }
+      }
+    }
+  },
+
+  // onCreateCommand runs once for the shared container. Re-run it manually from a
+  // sibling worktree only if that worktree needs its own build/install state.
+  "onCreateCommand": "bash .devcontainer/onCreateCommand.sh",
+
+  "remoteUser": "vscode"
+}
